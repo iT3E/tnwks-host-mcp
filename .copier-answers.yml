@@ -9,3 +9,5 @@ image_test_command: bin/image-test "$IMAGE_REF"
 image_test_postgres: false
 language: python
 python_version: '3.12'
+
+#copier updated
