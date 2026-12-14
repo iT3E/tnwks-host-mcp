@@ -14,7 +14,7 @@ FROM scratch AS source
 ARG UPSTREAM_COMMIT
 ADD --keep-git-dir=false https://github.com/tufantunc/ssh-mcp.git#${UPSTREAM_COMMIT} /
 
-FROM node:22-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb AS builder
+FROM node:22-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070 AS builder
 WORKDIR /app
 COPY --from=source /package.json /package-lock.json ./
 # As upstream: the prepare script needs the sources, and the build runs
@@ -24,7 +24,7 @@ COPY --from=source /tsconfig.json ./
 COPY --from=source /src/ ./src/
 RUN npm run build
 
-FROM node:22-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
+FROM node:22-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070
 ARG UPSTREAM_COMMIT
 ARG VERSION=dev
 ARG REVISION=unknown
