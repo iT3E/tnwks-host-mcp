@@ -10,3 +10,5 @@ image_test_postgres: false
 language: python
 privacy_environment: false
 python_version: '3.12'
+
+#copier updated
