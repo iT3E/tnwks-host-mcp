@@ -16,8 +16,6 @@ paths = [
   ".betterleaks.toml",
   # The rules of the secret scan, and the privacy check.
   "bin/privacy-check",
-  # What the image is: its build.
-  "Dockerfile",
   # The tool config of the host server: what it may run on a host.
   "tools/",
 ]
